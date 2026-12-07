@@ -904,8 +904,6 @@ body.welcome-open { overflow: hidden; }
 
 .text-link:hover { color: var(--ink); border-color: var(--ink); }
 
-.display-sm { margin: 2.5rem 0 0.75rem; }
-
 /* ---------- Our Story: teaser + expand ---------- */
 .story-more {
   position: relative;

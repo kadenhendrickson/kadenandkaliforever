@@ -275,6 +275,7 @@ Kaden or Kali asks.
   guest to reply to it.
 - The Galena Lodge street address should be verified.
 - "Our Story" is placeholder copy: one always-visible paragraph, then a teaser of the rest
-  that fades out, with a chevron that expands it (`.story-more`, toggled in `app.js`). Travel & Stay is written (verify the drive-time figures in
-  "Getting here").
+  that fades out, with a chevron that expands it (`.story-more`, toggled in `app.js`).
+- Travel & Stay is written: the room block and two hotels. There is no "Getting here" section
+  for now; driving directions were removed on 2026-12-06.
 - No photo placeholders remain; the hero photo is in place. Add more photos only if asked.
