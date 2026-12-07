@@ -18,8 +18,8 @@
   --serif-display: "Cormorant Garamond", "Cormorant", Georgia, serif;
   --serif-text: "EB Garamond", Garamond, Georgia, serif;
 
-  --measure: 38rem;          /* body copy measure inside the content column */
-  --content: 46rem;          /* the single content column every text section uses */
+  --measure: 42rem;          /* body copy fills the content column, so text blocks are truly centered */
+  --content: 42rem;          /* the single content column every text section uses */
   --wide: 72rem;             /* hero only */
   --h-section: clamp(2rem, 3.2vw, 2.75rem);
   --h-item: 1.75rem;
@@ -40,7 +40,7 @@ body {
   color: var(--ink);
   font-family: var(--serif-text);
   font-size: 1.125rem;
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -873,7 +873,7 @@ body.welcome-open { overflow: hidden; }
 
 @media (min-width: 720px) {
   .stay {
-    grid-template-columns: minmax(0, 1fr) 13rem;   /* fixed action column: every description shares one measure */
+    grid-template-columns: minmax(0, 1fr) 12rem;   /* fixed action column: every description shares one measure */
     column-gap: 2rem;
     align-items: start;
   }
