@@ -257,7 +257,7 @@ body.menu-open { overflow: hidden; }
   .hero-countdown { display: none; }
 }
 
-.hero .caps { color: rgba(255, 255, 255, 0.85); }
+.hero .caps { color: rgba(255, 255, 255, 0.88); font-size: 0.92rem; letter-spacing: 0.26em; }
 
 /* The one lowercase line on the site. `.caps` would uppercase it, so the
    transform is turned off here, and the tracking eased back: letterspacing
@@ -293,13 +293,13 @@ body.menu-open { overflow: hidden; }
   filter: drop-shadow(0 1px 12px rgba(0, 0, 0, 0.3));
 }
 
-.hero-date {
+.hero .hero-date {
   margin-top: 1.5rem;
-  font-size: 0.85rem;
-  letter-spacing: 0.3em;
+  font-size: 1.1rem;
+  letter-spacing: 0.32em;
 }
 
-.hero-place { margin-top: 0.25rem; }
+.hero-place { margin-top: 0.35rem; }
 
 .hero-countdown {
   margin-top: 1rem;
