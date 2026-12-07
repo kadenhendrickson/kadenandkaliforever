@@ -259,9 +259,23 @@ body.menu-open { overflow: hidden; }
 
 .hero .caps { color: rgba(255, 255, 255, 0.85); }
 
-.hero-eyebrow { margin-bottom: 1.25rem; }
+/* The one lowercase line on the site. `.caps` would uppercase it, so the
+   transform is turned off here, and the tracking eased back: letterspacing
+   tuned for capitals opens lowercase words up too far. */
+.hero-eyebrow {
+  margin-bottom: 1.25rem;
+  text-transform: none;
+  letter-spacing: 0.14em;
+}
 
+/* Laid out as a flex row so the small sun between the names stays vertically
+   centred against the capitals at every headline size, which a baseline-aligned
+   inline element cannot do. */
 .hero-names {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.6vw, 1.1rem);
   font-family: var(--serif-display);
   font-weight: 400;
   font-size: clamp(2.75rem, 7vw, 5.5rem);
@@ -270,11 +284,13 @@ body.menu-open { overflow: hidden; }
   text-shadow: 0 1px 24px rgba(0, 0, 0, 0.25);
 }
 
-.hero-names .amp {
-  font-style: italic;
-  font-weight: 400;
-  margin: 0 0.1em;
-  opacity: 0.9;
+/* Deliberately small: the same size as the footer sign-off, so it reads as a
+   mark between the names rather than a third element competing with them. */
+.hero-names .hero-amp {
+  flex: none;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.9);
+  filter: drop-shadow(0 1px 12px rgba(0, 0, 0, 0.3));
 }
 
 .hero-date {
@@ -539,6 +555,14 @@ textarea { resize: vertical; min-height: 3rem; }
 
 .site-footer .caps { color: var(--gray); }
 
+/* A quiet sign-off above the footer line. Deliberately small and pale: the
+   mark is an ornament here, not a logo. */
+.footer-sun {
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+  color: var(--gray-light);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
@@ -561,6 +585,17 @@ body.soon {
   padding: 4rem var(--gutter);
 }
 
+/* The sun mark that replaces the old heart glyph. Sized in em so it follows
+   whatever font-size its context sets, and filled with currentColor so it
+   inherits the surrounding ink on both the light and dark grounds. */
+.sun-mark {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+/* The holding page keeps the heart; the sun is used everywhere else. */
 .soon-heart {
   display: inline-block;
   margin-left: 0.2em;
@@ -698,6 +733,17 @@ body.locked { overflow: hidden; }
 /* ---------- The Wedding: single column + action ---------- */
 .detail-note { font-style: italic; }
 
+/* Sign-off under the Save the Date pair, set apart from the two columns.
+   `.detail` caps the width at one measure for readable paragraphs; this is a
+   single short line, so the cap is lifted or it would centre inside 36rem
+   rather than across the section. */
+.dates-note {
+  margin-top: 3.5rem;
+  max-width: none;
+  text-align: center;
+  color: var(--gray);
+}
+
 .columns-action { align-items: center; }
 
 .col-action { display: flex; }
@@ -727,16 +773,14 @@ body.locked { overflow: hidden; }
   color: var(--ink-soft);
 }
 
-.heartbeat {
-  font-family: var(--serif-display);
-  font-size: 1.4rem;
+.sun-pulse {
+  font-size: 1.5rem;
   color: var(--gray);
-  display: inline-block;
-  animation: heartbeat 1.6s ease-in-out infinite;
+  animation: sun-pulse 1.6s ease-in-out infinite;
   transform-origin: center;
 }
 
-@keyframes heartbeat {
+@keyframes sun-pulse {
   0%, 100% { transform: scale(1); opacity: 0.75; }
   14%       { transform: scale(1.18); opacity: 1; }
   28%       { transform: scale(1); opacity: 0.85; }
@@ -801,15 +845,14 @@ body.welcome-open { overflow: hidden; }
   margin: 0 auto;
 }
 
-.welcome-heart {
+.welcome-sun {
   margin: 1.25rem 0 1.5rem;
-  font-family: var(--serif-display);
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   color: var(--gray);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heartbeat { animation: none; }
+  .sun-pulse { animation: none; }
 }
 
 /* ---------- Travel & Stay ---------- */

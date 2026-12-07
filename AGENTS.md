@@ -77,7 +77,7 @@ Never do any of the following: `git push --force`, rewriting history, committing
 | `config.js` | Apps Script URL, wedding date, storage key. | Only the date, and only if asked |
 | `styles.css` | All styling. Design tokens (colors, fonts) at the top. | Yes, carefully |
 | `apps-script/Code.gs` | The backend that runs inside the Google Sheet. See the big warning below. | Only if asked |
-| `assets/` | Favicons, home-screen icon, link-preview image. | Only if asked |
+| `assets/` | Favicons, home-screen icon, link-preview image, `sun.svg`. | Only if asked |
 | `CNAME` | Binds the custom domain. | **Never** |
 | `README.md` | Full technical documentation. | Keep in sync |
 | `IDEAS.md` | Parking lot for future ideas. Add dated entries; build from a pull request. | Yes |
@@ -118,6 +118,26 @@ gate itself locally, open `http://localhost:8000/admin/?gate`.
 while testing unless you intend to add a row. If you must test a submission, use a name that
 starts with `TEST` and tell Kaden so it can be deleted.
 
+**The sun mark's path is duplicated in eight places.** There is no build step and no sprite
+sheet, so the same inline `<svg class="sun-mark">` appears three times in
+`admin/index.html` (between the hero names, the gate's loading state, the footer sign-off),
+twice each in `admin/details/index.html` and `admin/rsvp/index.html` (loading state and
+footer), and inside the welcome card template in `admin/gate.js`. If the artwork itself ever changes, every copy has to change, or the pages
+will disagree. Sizing and color do **not** need editing per copy: `.sun-mark` is `1em` square
+and filled with `currentColor`, so each context controls it with plain `font-size` and `color`
+(`.soon-sun`, `.sun-pulse`, `.welcome-sun` in `styles.css`).
+
+**The tab icon is the sun too.** `assets/sun.svg` is the SVG favicon modern browsers prefer;
+`favicon.ico`, `favicon-16.png`, `favicon-32.png`, `apple-touch-icon.png` and `icon-512.png`
+are the same mark rasterized for older browsers and iOS home screens. They use the same solid
+fill as the marks on the pages. All are ink (`#231f20`) on an opaque cream ground (`#f7f5f1`,
+matching `theme-color`) — iOS flattens transparency onto black, so the home-screen icon must
+not be transparent. An outlined version was tried and rejected: at 16px a hollow sun collapses
+into a dark ring. All of them carry a `?v=` string in the
+`<link>` tags, so bump those alongside the CSS and JS ones whenever the artwork changes.
+These replaced a "K&K" monogram. The `og-image.png` link preview is still the old monogram
+artwork and no longer matches; regenerating it is an open task.
+
 **Dates are Mountain Time.** The venue is in Idaho. The countdown and timestamps use
 `America/Boise`. Guests are mostly on the West Coast; that is fine, the venue's local date is
 what should be displayed.
@@ -135,6 +155,11 @@ The look is modeled on Bliss & Bone's "Rivera" template: classic, quiet, editori
   Fonts in the HTML. Small labels are uppercase with wide letterspacing (the `.caps` class).
 - **Generous space.** Sections breathe. Hairline rules separate things. When in doubt, remove
   rather than add.
+- **The sun mark.** A solid twelve-flame sun, modeled on the couple's stamp, is the site's one
+  ornament, and the tab icon too. Use the `.sun-mark` class rather than inventing another
+  ornament. See the warning below about editing it. The **one exception** is the holding page
+  (`index.html`), which deliberately keeps the original heart glyph (`&#9825;`, styled by
+  `.soon-heart`) beside "Coming soon" — leave it alone; it is a choice, not an oversight.
 - **Photos render in black and white automatically** (a CSS filter). Replace a
   `.photo-placeholder` div with an `<img>` tag; keep the surrounding `<figure>`. The hero
   photo is `assets/hero.jpg` plus `assets/hero-small.jpg` for phones; the header sits
