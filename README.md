@@ -261,9 +261,9 @@ query string (e.g. `?v=2`) to force a fresh preview, or keep the filename versio
   in `index.html`. The design follows Bliss & Bone's "Rivera" template: monochrome,
   one serif family, hairline rules, full-screen menu, black-and-white photography.
 - Hero photo: `assets/hero.jpg` (desktop) and `assets/hero-small.jpg` (phones, via a
-  `<picture>` source). Replace both to change it; keep the photo black and white, landscape,
-  with the subjects roughly centered. The header is transparent over the hero and turns solid
-  once you scroll past it.
+  `<picture>` source). It is shown in full color with no darkening layer; the type sits
+  over the dark forest mid-frame with a soft text shadow, and the header stays dark over
+  the pale sky. A replacement photo needs a dark area behind the type and a light top.
 - Other photos: wrap an `<img>` in `<figure class="photo photo-inset">` anywhere in
   `index.html`. The CSS renders it in grayscale automatically.
 - Colors and fonts: the `:root` tokens at the top of `styles.css`

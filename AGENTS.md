@@ -237,6 +237,10 @@ Continue button hides and a pulsing `<3` cycles through short playful lines (the
 card greets the guest by first name (`showWelcome` in `gate.js`, styles under "Welcome card" in
 `styles.css`). Both live in `gate.js` so every gated page gets them.
 
+**The hero photo is in color with no overlay.** The type is white with a text shadow and sits
+over the dark forest in the middle of the photo; the header text is dark because the sky
+behind it is pale. Do not add a darkening layer or a grayscale filter to the hero.
+
 **The main page header starts with class `over-hero` in the markup** so it is transparent over
 the photo from the first paint; `app.js` only toggles it on scroll. Sub-pages have no hero and
 omit the class. Do not remove it or the header flashes white on load.
@@ -257,8 +261,9 @@ couple does not want guests replying yet. Do not add a link or button to it unle
 Kali asks. The README explains how to wire it up when the time comes.
 
 **The hotel list breaks out of the text column on wide screens.** From 960px up, `.stay-list`
-is a three-column grid wider than the 42rem column, centered on the same axis; below that it
-falls back to stacked rows. A fourth hotel would need the column count revisited.
+is a three-column grid wider than the 42rem column, centered on the same axis, with centered
+text, wide gaps, no dividers, and a short rule under each column; the section heading and
+intro center too. Below that it falls back to left-aligned stacked rows. A fourth hotel would need the column count revisited.
 
 **Keep the main page light.** Save-the-date level only: Our Story, a Save the Date section
 with the Welcome Picnic and the Wedding side by side (date, time, venue, reception note), and

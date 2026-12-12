@@ -231,33 +231,30 @@ body.menu-open { overflow: hidden; }
 
 .hero-media img {
   object-fit: cover;
-  object-position: 50% 45%;
+  object-position: 50% 80%;
   display: block;
 }
 
-/* Soft darkening so white type stays legible over sky and grass. */
-.hero-scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.15) 35%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.25) 100%);
-}
+/* The photo is shown as it is, in full color, with no darkening layer. The
+   type sits over the dark forest in the middle of the frame and carries a soft
+   shadow for legibility. */
+.hero-scrim { display: none; }
 
 .hero-inner {
   position: relative;
   width: 100%;
   max-width: var(--wide);
   margin: 0 auto;
-  transform: translateY(-22vh);
+  transform: translateY(-2vh);
 }
 
 @media (max-width: 700px) {
-  .hero-inner { transform: translateY(-11vh); }
+  .hero-inner { transform: translateY(-1vh); }
   .hero-eyebrow { margin-bottom: 0.9rem; }
   .hero-countdown { display: none; }
 }
 
-.hero .caps { color: rgba(255, 255, 255, 0.88); font-size: 0.92rem; letter-spacing: 0.26em; }
+.hero .caps { color: rgba(255, 255, 255, 0.95); font-size: 0.92rem; letter-spacing: 0.26em; text-shadow: 0 0 18px rgba(20, 12, 4, 0.9), 0 0 6px rgba(20, 12, 4, 0.55), 0 1px 2px rgba(20, 12, 4, 0.5); }
 
 /* The one lowercase line on the site. `.caps` would uppercase it, so the
    transform is turned off here, and the tracking eased back: letterspacing
@@ -281,7 +278,7 @@ body.menu-open { overflow: hidden; }
   font-size: clamp(2.75rem, 7vw, 5.5rem);
   line-height: 1;
   letter-spacing: 0.02em;
-  text-shadow: 0 1px 24px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 2px 28px rgba(20, 12, 4, 0.55), 0 1px 3px rgba(20, 12, 4, 0.35);
 }
 
 /* Deliberately small: the same size as the footer sign-off, so it reads as a
@@ -305,7 +302,8 @@ body.menu-open { overflow: hidden; }
   margin-top: 1rem;
   font-style: italic;
   font-size: 1rem;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 14px rgba(20, 12, 4, 0.9), 0 1px 2px rgba(20, 12, 4, 0.5);
 }
 
 .scroll-cue {
@@ -313,7 +311,7 @@ body.menu-open { overflow: hidden; }
   right: var(--gutter);
   bottom: 2rem;
   writing-mode: vertical-rl;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(35, 31, 32, 0.6);
 }
 
 .scroll-cue .caps { color: inherit; }
@@ -329,10 +327,10 @@ body.menu-open { overflow: hidden; }
   background: transparent;
   backdrop-filter: none;
   border-bottom-color: transparent;
-  color: #fff;
+  color: var(--ink);   /* the hero's sky is pale, so the header stays dark over it */
 }
 
-.site-header.over-hero:not(.menu-is-open) .menu-toggle span { background: #fff; }
+.site-header.over-hero:not(.menu-is-open) .menu-toggle span { background: var(--ink); }
 
 /* ---------- Photos ---------- */
 .photo { margin: 0; }
@@ -850,31 +848,38 @@ body.welcome-open { overflow: hidden; }
   .stay-actions .text-link { align-self: center; }
 }
 
-/* Wide screens: the three hotels sit side by side and break out wider than
-   the text column, centered on the same axis. */
+/* Wide screens: the three hotels sit side by side as centered columns with
+   generous gaps and no dividers, each closed by a short rule under its link.
+   The grid breaks out wider than the text column, centered on the same axis. */
 @media (min-width: 960px) {
+  #travel .label,
+  #travel > .section-inner > .display,
+  #travel .lede { text-align: center; }
+  #travel .lede { margin-left: auto; margin-right: auto; max-width: 36rem; }
+
   .stay-list {
     position: relative;
     left: 50%;
     transform: translateX(-50%);
-    width: min(68rem, calc(100vw - 2 * var(--gutter)));
+    width: min(66rem, calc(100vw - 2 * var(--gutter)));
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding-top: 2rem;
+    column-gap: clamp(3.5rem, 8vw, 7.5rem);
+    margin-top: 4rem;
+    border-top: 0;
   }
   .stay {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 1.5rem;
-    padding: 0 2.25rem;
-    border-bottom: 0;
-    border-left: 1px solid var(--rule);
+    padding: 0 0 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--rule);
   }
-  .stay:first-child { padding-left: 0; border-left: 0; }
-  .stay:last-child { padding-right: 0; }
-  .stay-actions { margin-top: auto; padding-top: 0; align-items: flex-start; text-align: left; }
+  .stay-actions { margin-top: auto; padding-top: 0; align-items: center; text-align: center; }
   .stay-actions .button { width: auto; padding-left: 1.5rem; padding-right: 1.5rem; }
-  .stay-actions .text-link { align-self: flex-start; }
+  .stay-actions .text-link { align-self: center; }
 }
 
 .stay-name { margin-bottom: 0.4rem; }
