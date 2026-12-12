@@ -568,6 +568,17 @@ textarea { resize: vertical; min-height: 3rem; }
   * { transition: none !important; }
 }
 
+/* ---------- Sun mark ---------- */
+/* The site's one ornament. Sized in em so it follows whatever font-size its
+   context sets, and filled with currentColor so it inherits the surrounding
+   ink on both the light and dark grounds. */
+.sun-mark {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
 /* ---------- Guest gate (every page) ---------- */
 body.locked { overflow: hidden; }
 
