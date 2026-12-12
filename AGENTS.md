@@ -256,6 +256,10 @@ It is not linked from the main page or the menu because save-the-dates are going
 couple does not want guests replying yet. Do not add a link or button to it unless Kaden or
 Kali asks. The README explains how to wire it up when the time comes.
 
+**The hotel list breaks out of the text column on wide screens.** From 960px up, `.stay-list`
+is a three-column grid wider than the 42rem column, centered on the same axis; below that it
+falls back to stacked rows. A fourth hotel would need the column count revisited.
+
 **Keep the main page light.** Save-the-date level only: Our Story, a Save the Date section
 with the Welcome Picnic and the Wedding side by side (date, time, venue, reception note), and
 Travel. Everything else (attire, parking, schedule) goes on `details.html`, which is hidden
