@@ -42,7 +42,7 @@ unfolds the rest. Some directions for what the longer version could become:
   single inline SVG.
 - **The photo pair.** Two black-and-white photographs under the story: one from early on, one
   from the engagement. The grayscale treatment is already automatic.
-- **Hidden heart.** Tapping the ♡ on the holding page, or a small ♡ at the end of the story,
+- **Hidden heart.** Tapping a small sun mark at the end of the story,
   reveals one private-feeling sentence: the thing you said to each other right after.
 - **The story so far, as a rail.** Reuse the scroll-driven timeline idea above for the
   relationship itself, then hand off to the weekend timeline on the details page. Same visual

@@ -568,50 +568,7 @@ textarea { resize: vertical; min-height: 3rem; }
   * { transition: none !important; }
 }
 
-/* ---------- Coming soon (root index.html) ---------- */
-body.soon {
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-}
-
-.soon-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 4rem var(--gutter);
-}
-
-/* The sun mark that replaces the old heart glyph. Sized in em so it follows
-   whatever font-size its context sets, and filled with currentColor so it
-   inherits the surrounding ink on both the light and dark grounds. */
-.sun-mark {
-  display: inline-block;
-  width: 1em;
-  height: 1em;
-  fill: currentColor;
-}
-
-/* The holding page keeps the heart; the sun is used everywhere else. */
-.soon-heart {
-  display: inline-block;
-  margin-left: 0.2em;
-  font-size: 0.7em;
-  vertical-align: 0.08em;
-  color: var(--gray);
-}
-
-.soon-title {
-  font-family: var(--serif-display);
-  font-weight: 400;
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  letter-spacing: 0.02em;
-}
-
-/* ---------- Preview gate (admin/index.html) ---------- */
+/* ---------- Guest gate (every page) ---------- */
 body.locked { overflow: hidden; }
 
 .gate {
@@ -756,7 +713,7 @@ body.locked { overflow: hidden; }
 .button-ink { color: var(--ink); border-color: var(--ink); }
 .button-ink:hover { background: var(--ink); color: var(--paper); }
 
-/* ---------- Sub-pages (admin/details.html) ---------- */
+/* ---------- Sub-pages (details/, rsvp/) ---------- */
 .subpage .section-first { padding-top: calc(var(--header-h) + clamp(3rem, 8vw, 6rem)); }
 
 .display-lg { font-size: clamp(2.25rem, 4vw, 3.25rem); }

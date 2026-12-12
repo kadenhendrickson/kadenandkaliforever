@@ -9,26 +9,34 @@ Google Sheet through a Google Apps Script web app.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | **Coming-soon page** served at the root until launch |
-| `admin/index.html` | The real site, behind the guest gate |
-| `admin/details/index.html` | Gated sub-page for day-of details (schedule, attire, parking). Placeholder content. **Not linked yet.** |
-| `admin/rsvp/index.html` | Gated sub-page holding the RSVP form. **Not linked from the main page yet.** |
-| `admin/gate.js` | The gate: asks for a name, checks it with the Apps Script, unlocks for the session |
+| `index.html` | The site, behind the guest gate |
+| `details/index.html` | Gated sub-page for day-of details (schedule, attire, parking). Placeholder content. **Not linked yet.** |
+| `rsvp/index.html` | Gated sub-page holding the RSVP form. **Not linked from the main page yet.** |
+| `gate.js` | The gate: asks for a name, checks it with the Apps Script, unlocks for the session |
+| `admin/index.html` | Redirect stub: the site lived at `/admin/` before launch, so old links forward to `/` |
 | `config.js` | Shared config: Apps Script URL, wedding date, storage key. **Edit here.** |
 | `styles.css` | Shared styles for both pages (plain CSS, no framework) |
 | `app.js` | Menu, countdown, RSVP submission and pre-fill |
 | `apps-script/Code.gs` | Backend: RSVP writes and guest lookup |
 | `assets/` | Favicons, Apple touch icon, and the 1200×630 link-preview image |
 
-## Site structure until launch
+## Site structure
 
-- `kadenandkali.com/` shows the coming-soon page.
-- `kadenandkali.com/admin/` asks for the visitor's name and shows the site if it is on the
-  guest list.
+The site launched on 2026-12-11. Before that, the root showed a coming-soon page and the
+site lived under `/admin/`.
+
+- `kadenandkali.com/` asks for the visitor's name and shows the site if it is on the guest
+  list.
+- `kadenandkali.com/details/` and `kadenandkali.com/rsvp/` are gated sub-pages that are not
+  linked from the main page yet.
+- `kadenandkali.com/admin/` redirects to the root.
+
+Every page carries `noindex`, so search engines do not list the site; link previews still
+work.
 
 ### How the guest gate works
 
-1. The visitor types their name. `admin/gate.js` POSTs `{ action: "lookup", name }` to
+1. The visitor types their name. `gate.js` POSTs `{ action: "lookup", name }` to
    the Apps Script.
 2. The script reads the **Guests** tab of the spreadsheet and answers `found: true/false`.
    On a match it also returns the guest's display name, party name, maximum guests, and
@@ -86,40 +94,37 @@ number of named members to allow plus-ones.
 
 ### Local development
 
-On localhost the holding page redirects to `/admin/` and the gate unlocks with no lookup.
-Add `?gate` to the admin URL (`http://localhost:8000/admin/?gate`) to exercise the gate
-locally against the live Apps Script.
+On localhost the gate unlocks with no lookup, so you always see the site. Add `?gate` to the
+URL (`http://localhost:8000/?gate`) to exercise the gate locally against the live Apps
+Script.
 
-### Launch day
+### Removing the gate
 
-1. Delete the root `index.html` (the coming-soon page).
-2. Move `admin/index.html` to `index.html`, and `admin/details/` and `admin/rsvp/` to the
-   root (`details/`, `rsvp/`). Asset paths are root-absolute and page links are relative, so
-   nothing inside them needs to change.
-3. In each page: remove the `<div id="gate">` block and the `<template id="site">` /
-   `</template>` lines so the markup sits directly in `<body>`; replace the
-   `/admin/gate.js` script tag with `<script src="/app.js?v=..."></script>`; remove
-   `class="locked"` on `<body>` and the `noindex` meta tag; restore a description meta tag.
-4. Delete the `admin/` folder.
-5. Commit and push.
+The gate is the invitee-only front door and stays in place. To open the site to everyone,
+in each page (`index.html`, `details/index.html`, `rsvp/index.html`): remove the
+`<div id="gate">` block and the `<template id="site">` / `</template>` lines so the markup
+sits directly in `<body>`; replace the `/gate.js` script tag with
+`<script src="/app.js?v=..."></script>`; remove `class="locked"` on `<body>` and the `noindex`
+meta tag. The RSVP pre-fill depends on the gate's lookup, so it would need another way to
+identify the guest.
 
 ## Main page scope (save-the-date)
 
-Until invitations go out, `admin/index.html` carries only save-the-date content: the hero,
-Our Story, a **Save the Date** section with two columns (the Welcome Picnic on Friday and the
-Wedding on Saturday), and Travel & Stay. Day-of detail (attire, parking, schedule) lives on
-`admin/details/`, and the form on `admin/rsvp/`; neither is linked from the main page
+Until invitations go out, `index.html` carries only save-the-date content: the hero,
+a **Save the Date** section with two columns (the Welcome Picnic on Friday and the
+Wedding on Saturday), Travel & Stay, and Our Story at the bottom. Day-of detail (attire, parking, schedule) lives on
+`details/`, and the form on `rsvp/`; neither is linked from the main page
 or menus yet. To surface the details page later, add an outlined button
 (`<a href="details/" class="button button-ink">`) in the Save the Date section.
 
 ## RSVP page
 
-The RSVP form lives on `admin/rsvp/` (same gate as the main page). While save-the-dates
+The RSVP form lives on `rsvp/` (same gate as the main page). While save-the-dates
 are going out it is deliberately **not linked** from the main page or the menu, so guests do
-not see it; it is reachable directly at `/admin/rsvp/` for testing. When invitations go
+not see it; it is reachable directly at `/rsvp/` for testing. When invitations go
 out, add a button to the main page (for example an outlined `.button.button-ink` linking to
-`rsvp.html`, like the "Wedding details" button) and restore `<li><a href="rsvp/">RSVP</a></li>`
-in the menus of `admin/index.html` and `admin/details/`.
+`rsvp/`) and restore `<li><a href="rsvp/">RSVP</a></li>`
+in the menus of `index.html` and `details/index.html`.
 
 ## Local preview
 
@@ -260,5 +265,5 @@ query string (e.g. `?v=2`) to force a fresh preview, or keep the filename versio
   with the subjects roughly centered. The header is transparent over the hero and turns solid
   once you scroll past it.
 - Other photos: wrap an `<img>` in `<figure class="photo photo-inset">` anywhere in
-  `admin/index.html`. The CSS renders it in grayscale automatically.
+  `index.html`. The CSS renders it in grayscale automatically.
 - Colors and fonts: the `:root` tokens at the top of `styles.css`

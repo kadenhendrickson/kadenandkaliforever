@@ -15,7 +15,7 @@
    ========================================================= */
 (() => {
   const CONFIG = window.KK_CONFIG;
-  const APP_SCRIPT = "/app.js?v=20261206d";
+  const APP_SCRIPT = "/app.js?v=20261211b";
   const UNLOCK_KEY = "kk-preview-unlocked";
 
   const gate = document.getElementById("gate");
@@ -123,7 +123,6 @@
     template.remove();
     gate.remove();
     document.body.classList.remove("locked");
-    document.title = document.title.replace(/\s*·\s*Preview$/, "");
 
     const script = document.createElement("script");
     script.src = APP_SCRIPT;

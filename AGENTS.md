@@ -68,11 +68,11 @@ Never do any of the following: `git push --force`, rewriting history, committing
 
 | Path | What it is | Edit? |
 | --- | --- | --- |
-| `index.html` | The **"Coming soon" holding page** guests see at the root until launch. | Rarely |
-| `admin/index.html` | **The real website.** Hero, Our Story, Save the Date (picnic + wedding), Travel & Stay (room block + two hotels + getting here). Content edits go here. | Yes |
-| `admin/details/index.html` | **Day-of details sub-page** (schedule, attire, getting there and parking). Same gate. **Intentionally unlinked** until invitations go out. | Yes |
-| `admin/rsvp/index.html` | **RSVP form page.** Same gate. **Intentionally unlinked** from the main page and menus until invitations go out. | Only if asked |
-| `admin/gate.js` | The guest gate: asks for a name and checks it against the Google Sheet. | Only if asked |
+| `index.html` | **The website**, served at the root behind the guest gate. Hero, Save the Date (picnic + wedding), Travel & Stay (room block + two hotels), Our Story last. Content edits go here. | Yes |
+| `details/index.html` | **Day-of details sub-page** (schedule, attire, getting there and parking). Same gate. **Intentionally unlinked** until invitations go out. | Yes |
+| `rsvp/index.html` | **RSVP form page.** Same gate. **Intentionally unlinked** from the main page and menus until invitations go out. | Only if asked |
+| `gate.js` | The guest gate: asks for a name and checks it against the Google Sheet. | Only if asked |
+| `admin/index.html` | Redirect stub. The site lived at `/admin/` before launch; old links forward to `/`. | No |
 | `app.js` | Menu, countdown, RSVP form behavior. | Carefully |
 | `config.js` | Apps Script URL, wedding date, storage key. | Only the date, and only if asked |
 | `styles.css` | All styling. Design tokens (colors, fonts) at the top. | Yes, carefully |
@@ -85,7 +85,7 @@ Never do any of the following: `git push --force`, rewriting history, committing
 
 ## Things that are not obvious from the code
 
-**The site content is inside a `<template>`.** In `admin/index.html` (and the sub-pages under `admin/`), everything between
+**The site content is inside a `<template>`.** In `index.html` (and the sub-pages `details/` and `rsvp/`), everything between
 `<template id="site">` and `</template>` is the website. It is inert until the gate unlocks it,
 so a browser never renders it directly. Edit text inside the template exactly as if it were
 normal HTML.
@@ -106,23 +106,22 @@ back so returning guests see and can update their answers.
 **Cache-busting.** Stylesheets and scripts are referenced with a version query string such as
 `styles.css?v=20261029d`. GitHub Pages caches files for ten minutes, so when you change
 `styles.css`, `app.js`, `gate.js`, or `config.js`, bump the version string everywhere it appears
-(`admin/index.html`, `index.html`, and inside `admin/gate.js`) to a new value like today's date.
+(`index.html`, `details/index.html`, `rsvp/index.html`, and inside `gate.js`) to a new value like today's date.
 Otherwise guests may see stale files.
 
-**Localhost behaves differently on purpose.** On `localhost` the holding page redirects to
-`/admin/` and the gate unlocks with no name lookup, so you always see the real site. To view
-the holding page locally, open `http://localhost:8000/?stay`. To test the
-gate itself locally, open `http://localhost:8000/admin/?gate`.
+**Localhost behaves differently on purpose.** On `localhost` the gate unlocks with no name
+lookup, so you always see the real site. To test the gate itself locally, open
+`http://localhost:8000/?gate`.
 
-**The RSVP form (`admin/rsvp/index.html`) writes to the real spreadsheet, even from localhost.** Do not submit the form
+**The RSVP form (`rsvp/index.html`) writes to the real spreadsheet, even from localhost.** Do not submit the form
 while testing unless you intend to add a row. If you must test a submission, use a name that
 starts with `TEST` and tell Kaden so it can be deleted.
 
 **The sun mark's path is duplicated in eight places.** There is no build step and no sprite
 sheet, so the same inline `<svg class="sun-mark">` appears three times in
-`admin/index.html` (between the hero names, the gate's loading state, the footer sign-off),
-twice each in `admin/details/index.html` and `admin/rsvp/index.html` (loading state and
-footer), and inside the welcome card template in `admin/gate.js`. If the artwork itself ever changes, every copy has to change, or the pages
+`index.html` (between the hero names, the gate's loading state, the footer sign-off),
+twice each in `details/index.html` and `rsvp/index.html` (loading state and
+footer), and inside the welcome card template in `gate.js`. If the artwork itself ever changes, every copy has to change, or the pages
 will disagree. Sizing and color do **not** need editing per copy: `.sun-mark` is `1em` square
 and filled with `currentColor`, so each context controls it with plain `font-size` and `color`
 (`.soon-sun`, `.sun-pulse`, `.welcome-sun` in `styles.css`).
@@ -142,8 +141,10 @@ artwork and no longer matches; regenerating it is an open task.
 `America/Boise`. Guests are mostly on the West Coast; that is fine, the venue's local date is
 what should be displayed.
 
-**Launch day** has its own checklist in the README ("Launch day"). Do not perform it unless
-asked; it removes the holding page.
+**The site is live.** It launched on 2026-12-11: the site moved from `/admin/` to the root
+and replaced the coming-soon page. The guest gate stayed and is the front door. Everything
+merged to `main` is seen by guests within minutes, so test before opening a pull request.
+Do not remove the gate or the `noindex` tags unless Kaden or Kali asks.
 
 ## Design rules
 
@@ -157,9 +158,7 @@ The look is modeled on Bliss & Bone's "Rivera" template: classic, quiet, editori
   rather than add.
 - **The sun mark.** A solid twelve-flame sun, modeled on the couple's stamp, is the site's one
   ornament, and the tab icon too. Use the `.sun-mark` class rather than inventing another
-  ornament. See the warning below about editing it. The **one exception** is the holding page
-  (`index.html`), which deliberately keeps the original heart glyph (`&#9825;`, styled by
-  `.soon-heart`) beside "Coming soon" — leave it alone; it is a choice, not an oversight.
+  ornament. See the warning below about editing it.
 - **Photos render in black and white automatically** (a CSS filter). Replace a
   `.photo-placeholder` div with an `<img>` tag; keep the surrounding `<figure>`. The hero
   photo is `assets/hero.jpg` plus `assets/hero-small.jpg` for phones; the header sits
@@ -214,7 +213,7 @@ Kaden will read the description before the code. Include:
 
 Stop and ask Kali (and have her ask Kaden if needed) before: changing the gate or RSVP logic,
 touching `config.js`, `CNAME`, or `apps-script/`, adding a dependency, restructuring pages,
-changing the date or venue, or doing anything in the launch-day checklist. Small content and
+changing the date or venue, or removing the gate. Small content and
 styling changes do not need permission, just a pull request.
 
 ## Keep this file current
@@ -234,7 +233,7 @@ no longer true. Keep the README in step too; AGENTS.md is the short version, REA
 
 **The gate has a loading state and a welcome card.** While a name is being checked, the
 Continue button hides and a pulsing `<3` cycles through short playful lines (the
-`LOADING_LINES` array in `admin/gate.js`). After a successful check, a one-per-session welcome
+`LOADING_LINES` array in `gate.js`). After a successful check, a one-per-session welcome
 card greets the guest by first name (`showWelcome` in `gate.js`, styles under "Welcome card" in
 `styles.css`). Both live in `gate.js` so every gated page gets them.
 
@@ -245,14 +244,14 @@ omit the class. Do not remove it or the header flashes white on load.
 **`[hidden]` always wins.** A global rule makes the `hidden` attribute beat any `display`
 value, so prefer `el.hidden = true/false` over class toggles for show/hide.
 
-**Sub-pages share the gate and live in folders.** A page is `admin/<name>/index.html`, so its URL
-is `/admin/<name>/` with no `.html`. Any new page must copy the structure of
-`admin/details/index.html`: the same `<div id="gate">`, its content inside `<template id="site">`,
+**Sub-pages share the gate and live in folders.** A page is `<name>/index.html`, so its URL
+is `/<name>/` with no `.html`. Any new page must copy the structure of
+`details/index.html`: the same `<div id="gate">`, its content inside `<template id="site">`,
 and the two script tags at the bottom. Asset paths are root-absolute (`/styles.css`,
-`/config.js`, `/admin/gate.js`, `/assets/...`); links between pages are relative (`../#dates`). `gate.js` and `app.js` tolerate pages without a hero or
+`/config.js`, `/gate.js`, `/assets/...`); links between pages are relative (`../#dates`). `gate.js` and `app.js` tolerate pages without a hero or
 RSVP form. A guest who unlocked one page is already unlocked on the others for that session.
 
-**The RSVP form is on its own page and hidden on purpose.** `admin/rsvp/index.html` holds the form.
+**The RSVP form is on its own page and hidden on purpose.** `rsvp/index.html` holds the form.
 It is not linked from the main page or the menu because save-the-dates are going out and the
 couple does not want guests replying yet. Do not add a link or button to it unless Kaden or
 Kali asks. The README explains how to wire it up when the time comes.
@@ -265,10 +264,10 @@ Kaden or Kali asks.
 
 ## Known placeholders still to fill in
 
-- Ceremony and reception times (four and six o'clock) in `admin/index.html` and
-  `admin/details/index.html` are placeholders.
-- `admin/details/index.html` is placeholder copy throughout (schedule, attire, parking).
-- The whole **Welcome Party** section in `admin/index.html` is placeholder text: time, venue,
+- Ceremony and reception times (four and six o'clock) in `index.html` and
+  `details/index.html` are placeholders.
+- `details/index.html` is placeholder copy throughout (schedule, attire, parking).
+- The whole **Welcome Party** section in `index.html` is placeholder text: time, venue,
   street address, and the description. The date is assumed to be Friday, August 13, 2027, the
   evening before the wedding; confirm it. The section deliberately carries no attire or arrival
   notes. The welcome party is not part of the RSVP form, so there is currently no way for a
