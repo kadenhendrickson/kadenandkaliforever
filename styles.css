@@ -235,10 +235,13 @@ body.menu-open { overflow: hidden; }
   display: block;
 }
 
-/* The photo is shown as it is, in full color, with no darkening layer. The
-   type sits over the dark forest in the middle of the frame and carries a soft
-   shadow for legibility. */
-.hero-scrim { display: none; }
+/* A slight, even darkening so the white type reads against the sunlit trees.
+   The photo stays in full color. */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 13, 6, 0.24);
+}
 
 .hero-inner {
   position: relative;
@@ -296,7 +299,22 @@ body.menu-open { overflow: hidden; }
   letter-spacing: 0.32em;
 }
 
-.hero-place { margin-top: 0.35rem; }
+/* Date and place on one line under the names */
+.hero .hero-line {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.28em;
+}
+
+.hero-sep { width: 1px; height: 1em; background: currentColor; opacity: 0.7; }
+
+@media (max-width: 700px) {
+  .hero .hero-line { font-size: 0.8rem; letter-spacing: 0.2em; gap: 0.75rem; margin-top: 1.1rem; }
+}
 
 .hero-countdown {
   margin-top: 1rem;
@@ -304,20 +322,6 @@ body.menu-open { overflow: hidden; }
   font-size: 1rem;
   color: rgba(255, 255, 255, 0.9);
   text-shadow: 0 0 14px rgba(20, 12, 4, 0.9), 0 1px 2px rgba(20, 12, 4, 0.5);
-}
-
-.scroll-cue {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 2rem;
-  writing-mode: vertical-rl;
-  color: rgba(35, 31, 32, 0.6);
-}
-
-.scroll-cue .caps { color: inherit; }
-
-@media (max-width: 640px) {
-  .scroll-cue { display: none; }
 }
 
 /* ---------- Header over the hero ---------- */

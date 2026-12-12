@@ -237,9 +237,10 @@ Continue button hides and a pulsing `<3` cycles through short playful lines (the
 card greets the guest by first name (`showWelcome` in `gate.js`, styles under "Welcome card" in
 `styles.css`). Both live in `gate.js` so every gated page gets them.
 
-**The hero photo is in color with no overlay.** The type is white with a text shadow and sits
-over the dark forest in the middle of the photo; the header text is dark because the sky
-behind it is pale. Do not add a darkening layer or a grayscale filter to the hero.
+**The hero photo is in color with a slight darkening layer** (`.hero-scrim`, about 24%). The
+type is the names plus one line for date and place, white with a text shadow, over the forest
+mid-photo; the header text is dark because the sky behind it is pale. Do not add a grayscale
+filter, and do not bring back the "We're getting married" line or the countdown unless asked.
 
 **The main page header starts with class `over-hero` in the markup** so it is transparent over
 the photo from the first paint; `app.js` only toggles it on scroll. Sub-pages have no hero and
